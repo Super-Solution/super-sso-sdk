@@ -1,0 +1,43 @@
+{
+  "name": "@supersolutions/super-sso-cli",
+  "version": "0.1.0",
+  "description": "Set up Super SSO from a terminal or a coding agent.",
+  "license": "Apache-2.0",
+  "author": "SUPER SOLUTION LABS INC",
+  "homepage": "https://github.com/Super-Solution/super-sso-sdk/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/Super-Solution/super-sso-sdk/issues"
+  },
+  "keywords": [
+    "auth",
+    "sso",
+    "oidc",
+    "sign-in",
+    "super-sso",
+    "cli"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Super-Solution/super-sso-sdk.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "super-sso": "src/main.js"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

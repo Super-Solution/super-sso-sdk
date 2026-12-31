@@ -1,0 +1,57 @@
+{
+  "name": "@supersolutions/super-sso-server",
+  "version": "0.1.0",
+  "description": "Super SSO sign-in on your server: PKCE, an encrypted session cookie, over web Request/Response (Next.js, SvelteKit, Nuxt, Astro and more).",
+  "license": "Apache-2.0",
+  "author": "SUPER SOLUTION LABS INC",
+  "homepage": "https://github.com/Super-Solution/super-sso-sdk/tree/main/packages/integrations/server#readme",
+  "bugs": {
+    "url": "https://github.com/Super-Solution/super-sso-sdk/issues"
+  },
+  "keywords": [
+    "auth",
+    "sso",
+    "oidc",
+    "sign-in",
+    "super-sso",
+    "server"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Super-Solution/super-sso-sdk.git",
+    "directory": "packages/integrations/server"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "pnpm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supersolutions/super-sso-core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.9.0"
+  }
+}

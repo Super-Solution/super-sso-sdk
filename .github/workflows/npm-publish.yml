@@ -1,0 +1,64 @@
+name: Publish npm packages
+
+# By hand, from main. Uses npm Trusted Publishing: no token is stored. Each
+# package name must exist on npm and trust this workflow before the first run.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version committed in every package
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Super-Solution/super-sso-sdk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      # In dependency order.
+      PACKAGES: >-
+        core client bindings/web bindings/react bindings/vue bindings/svelte bindings/solid
+        bindings/react-native integrations/server integrations/express integrations/hono integrations/mcp cli
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - name: Check the requested version
+        run: |
+          [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a stable version"; exit 1; }
+          for part in $PACKAGES; do
+            test "$(node -p "require('./packages/$part/package.json').version")" = "$RELEASE_VERSION" ||
+              { echo "packages/$part is at another version"; exit 1; }
+          done
+      - run: npm install --global pnpm@9.12.0 --ignore-scripts --no-audit --no-fund
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm verify
+      - name: Pack with workspace versions resolved
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          for part in $PACKAGES; do
+            pnpm --dir "packages/$part" pack --pack-destination "$RUNNER_TEMP/npm-release"
+          done
+      - name: Publish in dependency order
+        run: |
+          for part in $PACKAGES; do
+            npm publish "$RUNNER_TEMP/npm-release/supersolutions-super-sso-${part##*/}-$RELEASE_VERSION.tgz" \
+              --registry=https://registry.npmjs.org/ --access=public --ignore-scripts
+          done

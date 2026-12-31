@@ -1,0 +1,35 @@
+[
+  {
+    "action": {
+      "name": "refund.create",
+      "params": {
+        "order_id": "A-1042",
+        "amount": 1200,
+        "currency": "TWD"
+      }
+    },
+    "canonical": "{\"name\":\"refund.create\",\"params\":{\"amount\":1200,\"currency\":\"TWD\",\"order_id\":\"A-1042\"}}",
+    "hash": "XSV9yJCu6xQSTGQmPe86htmTD41lKFirNY2N7r7ENYw"
+  },
+  {
+    "action": {
+      "name": "project.delete",
+      "params": {}
+    },
+    "canonical": "{\"name\":\"project.delete\",\"params\":{}}",
+    "hash": "HPaz-QzpSgQRDvDfqaDC02I-T_eYL1d1TDGIGfDRbw0"
+  },
+  {
+    "action": {
+      "name": "mail.send",
+      "params": {
+        "to": "王小明 <ming@example.test>",
+        "subject": "He said \"hi\" \\ bye / 🎉",
+        "urgent": false,
+        "Z": -1
+      }
+    },
+    "canonical": "{\"name\":\"mail.send\",\"params\":{\"Z\":-1,\"subject\":\"He said \\\"hi\\\" \\\\ bye / 🎉\",\"to\":\"王小明 <ming@example.test>\",\"urgent\":false}}",
+    "hash": "WDPzRVh123gHgTLKTsdP4rcq6X_7-caTMK7eRdvt86M"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "name": "@supersolutions/super-sso-svelte",
+  "version": "0.1.0",
+  "description": "Super SSO for Svelte 5.",
+  "license": "Apache-2.0",
+  "author": "SUPER SOLUTION LABS INC",
+  "homepage": "https://github.com/Super-Solution/super-sso-sdk/tree/main/packages/bindings/svelte#readme",
+  "bugs": {
+    "url": "https://github.com/Super-Solution/super-sso-sdk/issues"
+  },
+  "keywords": [
+    "auth",
+    "sso",
+    "oidc",
+    "sign-in",
+    "super-sso",
+    "svelte"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Super-Solution/super-sso-sdk.git",
+    "directory": "packages/bindings/svelte"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "svelte": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "svelte": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "peerDependencies": {
+    "svelte": "^5.29.0"
+  },
+  "dependencies": {
+    "@supersolutions/super-sso-client": "workspace:*",
+    "@supersolutions/super-sso-web": "workspace:*"
+  },
+  "devDependencies": {
+    "svelte": "^5.46.0"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "@supersolutions/super-sso-client",
+  "version": "0.1.0",
+  "description": "Super SSO sign-in for single-page apps, and the session every UI package draws from. No framework.",
+  "license": "Apache-2.0",
+  "author": "SUPER SOLUTION LABS INC",
+  "homepage": "https://github.com/Super-Solution/super-sso-sdk/tree/main/packages/client#readme",
+  "bugs": {
+    "url": "https://github.com/Super-Solution/super-sso-sdk/issues"
+  },
+  "keywords": [
+    "auth",
+    "sso",
+    "oidc",
+    "sign-in",
+    "super-sso",
+    "client"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Super-Solution/super-sso-sdk.git",
+    "directory": "packages/client"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "pnpm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supersolutions/super-sso-core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.9.0"
+  }
+}
