@@ -15,7 +15,8 @@
     "check:architecture": "node scripts/check-architecture.mjs",
     "test:e2e": "node scripts/e2e.mjs",
     "verify": "pnpm check:architecture && pnpm build && pnpm typecheck && pnpm test && pnpm test:go",
-    "build:examples": "pnpm -r --filter \"./examples/*\" build"
+    "build:examples": "pnpm -r --filter \"./examples/*\" build",
+    "pack:local": "pnpm build && node scripts/pack.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

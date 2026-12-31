@@ -7,7 +7,15 @@ Sign-in, organizations and access checks for your app, with
 application installs: browser and server libraries, components for each
 framework, a command line tool, and token verification for your API.
 
-The packages are not on npm yet.
+The packages are not on npm yet. To use them now, build tarballs from a checkout
+and install the ones you need together with the ones they depend on:
+
+```sh
+pnpm install && pnpm pack:local          # in this repository
+cd ../your-app
+npm install ../super-sso-sdk/.packs/*-{core,client,server,react}-0.1.0.tgz
+npm install -g ../super-sso-sdk/packages/cli
+```
 
 ## Start
 

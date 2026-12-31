@@ -6,7 +6,14 @@
 這個 repo 放所有 App 會安裝的東西：瀏覽器與伺服器函式庫、各框架的元件、
 命令列工具，以及讓你的 API 驗證 token。
 
-套件還沒發布到 npm。
+套件還沒發布到 npm。現在要用的話，從 checkout 打包，把需要的套件和它依賴的套件一起裝：
+
+```sh
+pnpm install && pnpm pack:local          # 在這個 repo
+cd ../your-app
+npm install ../super-sso-sdk/.packs/*-{core,client,server,react}-0.1.0.tgz
+npm install -g ../super-sso-sdk/packages/cli
+```
 
 ## 開始
 
