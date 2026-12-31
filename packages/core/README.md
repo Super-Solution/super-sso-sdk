@@ -22,3 +22,15 @@ if (!has(result.token, { feature: "export" })) return new Response("upgrade", { 
   is good. Server side only.
 - `hashAction({ name, params })` compares what you are about to do with what was
   approved (`token.actionHash`).
+
+## How it checks
+
+Signature, issuer, audience and expiry. The signing keys are read again every
+five minutes and when an unknown one appears; while the issuer cannot be reached
+the last ones are used for up to an hour.
+
+Signatures read are EdDSA, ES256 and ML-DSA-65. The post-quantum one is checked
+by the runtime, Node.js 24.7 or newer. On an older one pass
+`algorithms: [mlDsa65With(verify)]` to `createVerifier` or `superSSOAuth`, with
+the function of a library. Without either, such a token is answered
+`unsupported_key` and the others work as before.
