@@ -1,0 +1,78 @@
+/* The default look. Change it with the variables, or skip this file and style
+   `.sso-button`, `.sso-menu` and `.sso-menu-items` yourself. */
+:root {
+  --sso-accent: #6d4aff;
+  --sso-accent-text: #fff;
+  --sso-surface: #fff;
+  --sso-text: #16161a;
+  --sso-border: #e4e4ea;
+  --sso-hover: #f4f4f7;
+  --sso-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sso-surface: #17171c;
+    --sso-text: #ececf1;
+    --sso-border: #2c2c35;
+    --sso-hover: #22222a;
+  }
+}
+.sso-button {
+  display: inline-block;
+  padding: 0.5em 1.1em;
+  border: 0;
+  border-radius: var(--sso-radius);
+  background: var(--sso-accent);
+  color: var(--sso-accent-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sso-menu {
+  position: relative;
+  display: inline-block;
+  color: var(--sso-text);
+}
+.sso-menu > summary {
+  list-style: none;
+  padding: 0.4em 0.8em;
+  border: 1px solid var(--sso-border);
+  border-radius: var(--sso-radius);
+  background: var(--sso-surface);
+  cursor: pointer;
+}
+.sso-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.sso-menu-items {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 12em;
+  margin-top: 4px;
+  padding: 4px;
+  border: 1px solid var(--sso-border);
+  border-radius: var(--sso-radius);
+  background: var(--sso-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.sso-menu-items > * {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45em 0.7em;
+  border: 0;
+  border-radius: calc(var(--sso-radius) - 3px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sso-menu-items > *:hover {
+  background: var(--sso-hover);
+}
+.sso-menu-items > [aria-current="true"] {
+  font-weight: 600;
+}

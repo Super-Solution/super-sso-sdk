@@ -1,0 +1,17 @@
+{
+  "name": "example-react-native",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supersolutions/super-sso-react-native": "workspace:*",
+    "react": "^19.2.0",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

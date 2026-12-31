@@ -1,0 +1,65 @@
+{
+  "name": "@supersolutions/super-sso-react-native",
+  "version": "0.1.0",
+  "description": "Super SSO for React Native and Expo.",
+  "license": "Apache-2.0",
+  "author": "SUPER SOLUTION LABS INC",
+  "homepage": "https://github.com/Super-Solution/super-sso-sdk/tree/main/packages/bindings/react-native#readme",
+  "bugs": {
+    "url": "https://github.com/Super-Solution/super-sso-sdk/issues"
+  },
+  "keywords": [
+    "auth",
+    "sso",
+    "oidc",
+    "sign-in",
+    "super-sso",
+    "react-native"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Super-Solution/super-sso-sdk.git",
+    "directory": "packages/bindings/react-native"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "pnpm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.76 <1"
+  },
+  "dependencies": {
+    "@supersolutions/super-sso-client": "workspace:*",
+    "@supersolutions/super-sso-react": "workspace:*"
+  },
+  "devDependencies": {
+    "react": "^19.2.0",
+    "@types/react": "^19.2.0",
+    "react-native": "0.88.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.9.0"
+  }
+}

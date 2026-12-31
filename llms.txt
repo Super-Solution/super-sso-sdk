@@ -1,0 +1,39 @@
+# Super SSO SDK
+
+> Add sign-in, organizations and access checks to an app with Super SSO. Packages
+> are `@supersolutions/super-sso-<name>`; they are not on npm yet.
+
+## Set up (no questions asked of you, safe to run again)
+
+1. `super-sso login --start` prints a link; the person opens it and approves.
+   Then `super-sso login --finish`.
+2. In the app's folder: `super-sso init` (app with a server) or
+   `super-sso init --public --redirect <app URL>/callback` (single-page app).
+   Use `--write-env <file>` to choose the file, `--json` for machine output.
+3. A running service serves its guides at `<service>/docs/overview.md`.
+
+## Choose a package
+
+- Server-rendered or server-backed web app: `server` for the routes, then
+  `react` / `vue` / `svelte` / `solid` / `web` for the page.
+- Single-page app without a server: the framework package and
+  `createBrowserSession({ issuer, clientId })`.
+- React Native or Expo: `react-native`.
+- An API that receives tokens: `core` (`createVerifier`), or `express` / `hono`.
+- An MCP server: `mcp`.
+
+## Rules that are easy to get wrong
+
+- `issuer` is the project's address, such as `https://sso.example.com/p/my-app`,
+  not the service's.
+- A token from a plain sign-in has the app's client ID as its audience.
+- A browser app is a public client: never ship a client secret to it.
+- The redirect address must be registered on the app, exactly.
+- The callback path of a single-page app is `/callback`; of a server app,
+  `/api/auth/callback`.
+
+## Read next
+
+- [README](README.md): the three steps, with code.
+- [Examples](examples/README.md): one runnable app per case.
+- Each package's `README.md` for its options.
