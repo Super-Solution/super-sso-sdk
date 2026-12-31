@@ -152,7 +152,7 @@ func TestMiddlewarePublishesPrincipalAndKeepsFailuresGeneric(t *testing.T) {
 	invalidRequest := httptest.NewRequest(http.MethodPost, testTarget, nil)
 	invalid := httptest.NewRecorder()
 	handler.ServeHTTP(invalid, invalidRequest)
-	if invalid.Code != http.StatusUnauthorized || invalid.Body.String() != "unauthorized\n" {
+	if invalid.Code != http.StatusUnauthorized || invalid.Body.String() != unauthorizedBody {
 		t.Fatalf("failure leaked details: %d %q", invalid.Code, invalid.Body.String())
 	}
 }

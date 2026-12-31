@@ -57,6 +57,9 @@ func IsFailure(err error, failure Failure) bool {
 	return errors.As(err, &target) && target.Failure == failure
 }
 
+// What Middleware answers: the same error shape as the TypeScript middleware.
+const unauthorizedBody = `{"error":{"code":"unauthorized","message":"This route needs a valid token.","hint":"Send ` + "`" + `Authorization: Bearer <access token>` + "`" + `."}}` + "\n"
+
 type ExternalURLFunc func(*http.Request) (*url.URL, error)
 
 type Config struct {
@@ -288,7 +291,10 @@ func (v *Verifier) Middleware(next http.Handler) http.Handler {
 		principal, err := v.Verify(request.Context(), request)
 		if err != nil {
 			response.Header().Set("WWW-Authenticate", "DPoP")
-			http.Error(response, "unauthorized", http.StatusUnauthorized)
+			response.Header().Set("Content-Type", "application/json")
+			response.Header().Set("Cache-Control", "no-store")
+			response.WriteHeader(http.StatusUnauthorized)
+			_, _ = response.Write([]byte(unauthorizedBody))
 			return
 		}
 		ctx := context.WithValue(request.Context(), principalContextKey{}, principal)

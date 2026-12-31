@@ -4,12 +4,12 @@ Check Super SSO tokens on your API, offline, with the issuer's public keys. No
 framework and no dependencies.
 
 ```ts
-import { createVerifier, has } from "@supersolutions/super-sso-core";
+import { createVerifier, errorBody, has } from "@supersolutions/super-sso-core";
 
 const verifier = createVerifier({ issuer, audience: clientId });
 
 const result = await verifier.verifyHeader(request.headers.get("authorization"));
-if (!result.ok) return new Response(result.error, { status: 401 });
+if (!result.ok) return Response.json({ error: errorBody(result.error) }, { status: 401 });
 // result.token.sub, .email, .scopes, .orgId, .orgRole, .orgPermissions
 if (!has(result.token, { feature: "export" })) return new Response("upgrade", { status: 403 });
 ```

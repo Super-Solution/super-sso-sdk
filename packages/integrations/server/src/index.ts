@@ -3,6 +3,7 @@
 // SvelteKit, Nuxt, Astro, Remix, Hono, Bun, Deno and Workers alike.
 import {
   createIssuer,
+  errorBody,
   decoder,
   fromBase64Url,
   randomString,
@@ -105,6 +106,10 @@ function payloadOf(token: string): Record<string, any> {
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: { "cache-control": "no-store" } });
+}
+
+function refuse(code: string, status = 400): Response {
+  return json({ error: errorBody(code) }, status);
 }
 
 export function superSSOAuth({
@@ -211,10 +216,10 @@ export function superSSOAuth({
     const flow = await sealer.open<Flow>(FLOW, readCookie(request.headers, FLOW));
     const state = url.searchParams.get("state");
     if (!flow || !state || state !== flow.state) {
-      return json({ error: "invalid_state", error_description: "Start signing in again." }, 400);
+      return refuse("invalid_state");
     }
     const from = url.searchParams.get("iss");
-    if (from && from !== source.issuer) return json({ error: "wrong_issuer" }, 400);
+    if (from && from !== source.issuer) return refuse("wrong_issuer");
     const failure = url.searchParams.get("error");
     if (failure === "access_denied" && flow.remembered) {
       // Removed from the organization since: sign in without one.
@@ -224,9 +229,9 @@ export function superSSOAuth({
         clearFlow(),
       ]);
     }
-    if (failure) return json({ error: failure }, 400);
+    if (failure) return refuse(failure);
     const code = url.searchParams.get("code");
-    if (!code) return json({ error: "missing_code" }, 400);
+    if (!code) return refuse("missing_code");
 
     const { token_endpoint: endpoint } = await source.metadata();
     const form = new URLSearchParams({
@@ -243,10 +248,10 @@ export function superSSOAuth({
       body: form.toString(),
     });
     const tokens: any = await response.json().catch(() => ({}));
-    if (!response.ok) return json({ error: tokens.error ?? "token_exchange_failed" }, 400);
+    if (!response.ok) return refuse(tokens.error ?? "token_exchange_failed");
 
     const { claims } = await source.verifyJwt(tokens.id_token, [clientId]);
-    if (claims.nonce !== flow.nonce) return json({ error: "wrong_nonce" }, 400);
+    if (claims.nonce !== flow.nonce) return refuse("wrong_nonce");
     const session = {
       user: {
         id: claims.sub,
@@ -304,10 +309,10 @@ export function superSSOAuth({
       }
       case "organizations": {
         const organizations = await getOrganizations(request.headers);
-        return organizations ? json({ organizations }) : json({ error: "signed_out" }, 401);
+        return organizations ? json({ organizations }) : refuse("signed_out", 401);
       }
       default:
-        return json({ error: "not_found" }, 404);
+        return refuse("not_found", 404);
     }
   }
 

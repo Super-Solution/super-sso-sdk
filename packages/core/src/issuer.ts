@@ -1,5 +1,6 @@
 // What an issuer publishes about itself: discovery metadata and signing keys.
 import { builtIn, type SignatureAlgorithm } from "./algorithms.js";
+import { errorBody } from "./errors.js";
 import { decoder, encoder, fromBase64Url } from "./encoding.js";
 
 const METADATA_TTL_MS = 5 * 60 * 1000;
@@ -14,9 +15,13 @@ const LEEWAY_SECONDS = 30;
 
 export class TokenError extends Error {
   code: string;
+  /** What to do next. */
+  hint: string;
   constructor(code: string) {
-    super(code);
+    const { message, hint } = errorBody(code);
+    super(`${code}: ${message}`);
     this.code = code;
+    this.hint = hint;
   }
 }
 

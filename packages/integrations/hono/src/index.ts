@@ -1,6 +1,6 @@
 // Hono: `app.use("/api/*", requireAuth({ issuer, audience }))`, then
 // `c.get("auth")`.
-import { createVerifier, type Verifier } from "@supersolutions/super-sso-core";
+import { createVerifier, errorBody, type Verifier } from "@supersolutions/super-sso-core";
 
 export interface RequireAuthOptions {
   issuer?: string;
@@ -17,11 +17,11 @@ export function requireAuth({ scopes = [], verifier, issuer, audience }: Require
     const result = await check.verifyHeader(c.req.header("authorization"));
     if (!result.ok) {
       c.header("www-authenticate", 'Bearer error="invalid_token"');
-      return c.json({ error: result.error }, 401);
+      return c.json({ error: errorBody(result.error) }, 401);
     }
     if (!scopes.every((scope) => result.token.scopes.includes(scope))) {
       c.header("www-authenticate", `Bearer error="insufficient_scope", scope="${scopes.join(" ")}"`);
-      return c.json({ error: "insufficient_scope" }, 403);
+      return c.json({ error: errorBody("insufficient_scope") }, 403);
     }
     c.set("auth", result.token);
     await next();
