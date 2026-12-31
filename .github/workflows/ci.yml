@@ -24,3 +24,20 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm verify
       - run: pnpm build:examples
+      - run: pnpm audit --prod --audit-level=high
+
+  # ML-DSA-65 is in Go's standard library from 1.27; the job above may run an
+  # older Go, so this one proves the verifier with it.
+  go:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: test -z "$(gofmt -l .)" && go vet ./... && go test -race ./...
+        working-directory: backends/go
