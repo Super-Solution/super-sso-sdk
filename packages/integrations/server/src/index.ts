@@ -31,6 +31,8 @@ export interface SessionOrganization {
   /** The person's role key there: `admin`, `member`, or one you defined. */
   role: string;
   permissions: string[];
+  /** Ids of the teams they are in there. */
+  groups: string[];
 }
 
 export interface Session {
@@ -147,7 +149,12 @@ export function superSSOAuth({
   const organizationOf = (session: Stored): SessionOrganization | null => {
     const claims = payloadOf(session.accessToken);
     if (!claims.org_id) return null;
-    return { id: claims.org_id, role: claims.org_role, permissions: claims.org_permissions ?? [] };
+    return {
+      id: claims.org_id,
+      role: claims.org_role,
+      permissions: claims.org_permissions ?? [],
+      groups: claims.org_groups ?? [],
+    };
   };
 
   /** The organizations the signed-in person belongs to, or null when signed out. */

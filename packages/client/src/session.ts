@@ -19,6 +19,8 @@ export interface SessionOrganization {
   /** The person's role key there: `admin`, `member`, or one you defined. */
   role: string;
   permissions: string[];
+  /** Ids of the teams they are in there. */
+  groups: string[];
 }
 
 export interface OrganizationSummary {
@@ -162,14 +164,17 @@ export function createClientSession(client: TokenClient, options: ClientSessionO
     let error: unknown = null;
     if (user?.organizationId) {
       let permissions: string[] = [];
+      let groups: string[] = [];
       try {
         const token = await client.getAccessToken();
-        permissions = token ? (claimsOf(token).org_permissions ?? []) : [];
+        const claims = token ? claimsOf(token) : {};
+        permissions = claims.org_permissions ?? [];
+        groups = claims.org_groups ?? [];
       } catch (failure) {
         // An unreadable or unrenewable token grants nothing.
         error = failure;
       }
-      organization = { id: user.organizationId, role: user.organizationRole ?? "", permissions };
+      organization = { id: user.organizationId, role: user.organizationRole ?? "", permissions, groups };
     }
     // A newer change overtook this one.
     if (turn === reading) state.set({ user, organization, loading: false, error });

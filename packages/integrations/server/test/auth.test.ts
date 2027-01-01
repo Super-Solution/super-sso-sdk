@@ -143,7 +143,12 @@ test("the session carries the profile and reads public metadata from the access 
 
 test("the session follows the organization and survives being removed from it", async () => {
   const { sign, fetchImpl, state } = await issuer();
-  state.accessClaims = { org_id: "org-1", org_role: "admin", org_permissions: ["org:members:manage"] };
+  state.accessClaims = {
+    org_id: "org-1",
+    org_role: "admin",
+    org_permissions: ["org:members:manage"],
+    org_groups: ["team-1"],
+  };
   const auth = superSSOAuth({
     issuer: ISSUER,
     clientId: "app",
@@ -168,6 +173,7 @@ test("the session follows the organization and survives being removed from it", 
     id: "org-1",
     role: "admin",
     permissions: ["org:members:manage"],
+    groups: ["team-1"],
   });
 
   // A renewal asks for the same organization again.
@@ -189,4 +195,5 @@ test("the session follows the organization and survives being removed from it", 
   assert.equal(checked.orgId, "org-1");
   assert.equal(checked.orgRole, "member");
   assert.deepEqual(checked.orgPermissions, []);
+  assert.deepEqual(checked.orgGroups, []);
 });
