@@ -42,6 +42,22 @@ try {
   );
   run("node", ["load.mjs"]);
   assert.match(run(join(app, "node_modules/.bin/super-sso"), ["--help"]), /super-sso/);
+
+  // The declarations hold up under strict, with the oldest @types/react the peer range
+  // allows and without skipLibCheck, for both ways TypeScript resolves a package.
+  run("npm", ["install", "--no-audit", "--no-fund", "typescript@5.9", "@types/react@18", "@types/node@22"]);
+  writeFileSync(join(app, "types.ts"), loadable.map((name, i) => `import * as m${i} from "${name}";\nexport const k${i} = Object.keys(m${i});`).join("\n"));
+  for (const [moduleResolution, module] of [["bundler", "esnext"], ["node16", "node16"]]) {
+    writeFileSync(
+      join(app, "tsconfig.json"),
+      JSON.stringify({ compilerOptions: { strict: true, noEmit: true, target: "es2022", module, moduleResolution, lib: ["es2023", "dom", "dom.iterable"], types: ["node"] }, files: ["types.ts"] }),
+    );
+    try {
+      run(join(app, "node_modules/.bin/tsc"), ["-p", "tsconfig.json"]);
+    } catch (error) {
+      assert.fail(`types do not check under moduleResolution ${moduleResolution}:\n${error.stdout}`);
+    }
+  }
   console.log(`ok: ${installed.length} packages install and load`);
 } finally {
   rmSync(app, { recursive: true, force: true });
