@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 
-import { createClientSession, createRouteSession, labelsFor } from "../src/index.js";
+import { createBrowserSession, createClientSession, createRouteSession, labelsFor } from "../src/index.js";
 
 const token = (claims: object) => `x.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.y`;
 
@@ -65,4 +65,10 @@ test("words come in English and Traditional Chinese, and any can be replaced", (
   assert.equal(labelsFor("zh-TW").signIn, "登入");
   assert.equal(labelsFor("en-US").signIn, "Sign in");
   assert.equal(labelsFor("fr", { signIn: "Connexion" }).signIn, "Connexion");
+});
+
+test("a browser session can be built during a server render, where there is no window", () => {
+  assert.equal(typeof globalThis.location, "undefined");
+  const session = createBrowserSession({ issuer: "https://id.example.test/p/demo", clientId: "demo" });
+  assert.equal(session.getState().user, null);
 });

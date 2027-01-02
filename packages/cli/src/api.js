@@ -49,10 +49,15 @@ function form(url, fields) {
   });
 }
 
-function failure(url, { status, body }) {
-  const code = body.error ?? `http_${status}`;
-  const docs = body.error_uri ? new URL(body.error_uri, `${url}/`).href : undefined;
-  return new CliError(code, body.error_description ?? body.message ?? `Request failed (${code}).`, docs);
+// The service answers OAuth endpoints with `error` as a string, and may answer
+// others with `{"error":{"code","message","hint"}}`. Older ones send `next_step`.
+export function failure(url, { status, body }) {
+  const error = typeof body.error === "object" && body.error ? body.error : {};
+  const code = error.code ?? (typeof body.error === "string" ? body.error : `http_${status}`);
+  const docs = body.error_uri ? new URL(body.error_uri, `${url}/`).href : error.docs_url;
+  const message = error.message ?? body.error_description ?? body.message ?? `Request failed (${code}).`;
+  const hint = error.hint ?? body.hint ?? body.next_step;
+  return new CliError(code, hint ? `${message} ${hint}` : message, docs);
 }
 
 function remember(url, tokens, pending) {

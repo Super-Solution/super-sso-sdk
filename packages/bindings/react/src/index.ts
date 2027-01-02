@@ -1,7 +1,7 @@
 "use client";
 // Sign-in components for React. With a server, they read the `/api/auth/*`
 // routes; without one, pass the provider a `createBrowserSession`.
-import { createElement as h, type AnchorHTMLAttributes, type DetailsHTMLAttributes, type ReactNode } from "react";
+import { createElement as h, type AnchorHTMLAttributes, type DetailsHTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { useOrganization, useOrganizations, useSuperSSO, useUser } from "./headless.js";
 
 export {
@@ -18,7 +18,7 @@ export {
 export { createBrowserSession, createRouteSession } from "@supersolutions/super-sso-client";
 
 /** A link where there is one to follow, a button where the app has to act. */
-function action(href: string | null, run: () => unknown, label: ReactNode, props: Record<string, unknown> = {}) {
+function action(href: string | null, run: () => unknown, label: ReactNode, props: Record<string, unknown> = {}): ReactElement {
   return href === null
     ? h("button", { ...props, type: "button", onClick: () => void run() }, label)
     : h("a", { ...props, href }, label);
@@ -31,7 +31,7 @@ export function SignIn({
   organization,
   children,
   ...props
-}: { returnTo?: string; organization?: string; children?: ReactNode } & Omit<AnchorHTMLAttributes<HTMLElement>, "href">) {
+}: { returnTo?: string; organization?: string; children?: ReactNode } & Omit<AnchorHTMLAttributes<HTMLElement>, "href">): ReactElement {
   const { session, labels } = useSuperSSO();
   const where = { returnTo, ...(organization ? { organization } : {}) };
   return action(session.signInHref(where), () => session.signIn(where), children ?? labels.signIn, {
@@ -40,7 +40,7 @@ export function SignIn({
   });
 }
 
-export function UserButton(props: DetailsHTMLAttributes<HTMLDetailsElement>) {
+export function UserButton(props: DetailsHTMLAttributes<HTMLDetailsElement>): ReactElement | null {
   const { session, labels } = useSuperSSO();
   const { user } = useUser();
   if (!user) return null;
@@ -61,7 +61,7 @@ export function UserButton(props: DetailsHTMLAttributes<HTMLDetailsElement>) {
 export function OrganizationSwitcher({
   returnTo = "/",
   ...props
-}: { returnTo?: string } & DetailsHTMLAttributes<HTMLDetailsElement>) {
+}: { returnTo?: string } & DetailsHTMLAttributes<HTMLDetailsElement>): ReactElement | null {
   const { session, labels } = useSuperSSO();
   const { user } = useUser();
   const { organization } = useOrganization();

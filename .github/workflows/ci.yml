@@ -24,6 +24,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm verify
       - run: pnpm build:examples
+      - run: node scripts/test-pack.mjs
       - run: pnpm audit --prod --audit-level=high
 
   # ML-DSA-65 is in Go's standard library from 1.27; the job above may run an

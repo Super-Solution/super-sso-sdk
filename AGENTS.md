@@ -15,7 +15,8 @@ another, private repository; nothing here may depend on its source.
 | `backends/go` | Go verification |
 | `conformance/` | test cases shared with the service; changing one is a wire change |
 | `examples/` | runnable apps, never published |
-| `scripts/` | the layering check and the browser end-to-end run |
+| `scripts/` | the layering check, the packed-install test and the browser end-to-end run |
+| `docs/RELEASING.md` | how a version is published |
 
 ## Before a commit
 

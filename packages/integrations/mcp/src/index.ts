@@ -1,6 +1,6 @@
 // Put an MCP server behind Super SSO: clients such as Claude Code discover where
 // to sign in from the metadata document and the 401 challenge (RFC 9728).
-import { createVerifier, type VerifiedToken } from "@supersolutions/super-sso-core";
+import { errorBody, createVerifier, type VerifiedToken } from "@supersolutions/super-sso-core";
 
 const METADATA = "/.well-known/oauth-protected-resource";
 
@@ -33,7 +33,7 @@ export function protectMcp({
     const parts = [`resource_metadata="${metadataUrl}"`];
     if (error) parts.unshift(`error="${error}"`);
     if (scope) parts.push(`scope="${scope}"`);
-    return new Response(JSON.stringify({ error: error ?? "unauthorized" }), {
+    return new Response(JSON.stringify({ error: errorBody(error ?? "unauthorized") }), {
       status,
       headers: {
         ...cors,

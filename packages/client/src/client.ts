@@ -2,7 +2,7 @@
 // from a public client, and refresh tokens that are spent one at a time.
 // Nothing here assumes a browser, so it also runs in React Native.
 
-import { toBase64Url } from "@supersolutions/super-sso-core";
+import { errorBody, toBase64Url } from "@supersolutions/super-sso-core";
 
 export interface ClientUser {
   id: string;
@@ -83,9 +83,13 @@ export function parseQuery(address: string): Record<string, string> {
 
 export class SignInError extends Error {
   code: string;
+  /** What to do next. */
+  hint: string;
   constructor(code: string, description?: string) {
-    super(description ?? code);
+    const { message, hint } = errorBody(code);
+    super(description ?? `${code}: ${message}`);
     this.code = code;
+    this.hint = hint;
   }
 }
 

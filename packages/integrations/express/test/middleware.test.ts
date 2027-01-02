@@ -16,7 +16,7 @@ test("the middleware lets in only a good token with the scopes asked for", async
   const res = {
     setHeader() {},
     status(code) {
-      return { json: (body) => answers.push([code, body.error]) };
+      return { json: (body) => answers.push([code, body.error.code, typeof body.error.hint]) };
     },
   };
   let passed = 0;
@@ -25,7 +25,7 @@ test("the middleware lets in only a good token with the scopes asked for", async
   await express({ verifier, scopes: ["docs.write"] })({ headers: { authorization: "Bearer good" } }, res, next);
   await express({ verifier })({ headers: {} }, res, next);
   assert.equal(passed, 1);
-  assert.deepEqual(answers, [[403, "insufficient_scope"], [401, "missing_token"]]);
+  assert.deepEqual(answers, [[403, "insufficient_scope", "string"], [401, "missing_token", "string"]]);
 
   const context = (authorization) => {
     const set = {};

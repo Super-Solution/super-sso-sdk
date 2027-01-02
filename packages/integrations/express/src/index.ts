@@ -1,6 +1,6 @@
 // Express (and anything with `(req, res, next)`): refuse requests without a
 // good access token, and put what it says on `req.auth`.
-import { createVerifier, type VerifiedToken, type Verifier } from "@supersolutions/super-sso-core";
+import { createVerifier, errorBody, type VerifiedToken, type Verifier } from "@supersolutions/super-sso-core";
 
 export interface RequireAuthOptions {
   issuer?: string;
@@ -22,12 +22,12 @@ export function requireAuth({ scopes = [], verifier, issuer, audience }: Require
       const result = await check.verifyHeader(req.headers.authorization);
       if (!result.ok) {
         res.setHeader("www-authenticate", 'Bearer error="invalid_token"');
-        return res.status(401).json({ error: result.error });
+        return res.status(401).json({ error: errorBody(result.error) });
       }
       const missing = scopes.filter((scope) => !result.token.scopes.includes(scope));
       if (missing.length) {
         res.setHeader("www-authenticate", `Bearer error="insufficient_scope", scope="${scopes.join(" ")}"`);
-        return res.status(403).json({ error: "insufficient_scope" });
+        return res.status(403).json({ error: errorBody("insufficient_scope") });
       }
       req.auth = result.token;
       return next();

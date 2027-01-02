@@ -18,7 +18,9 @@ export function createBrowserClient({ redirectUri, storage, ...options }: Browse
     set: (key, value) => localStorage.setItem(key, value),
     remove: (key) => localStorage.removeItem(key),
   };
-  const redirect = redirectUri ?? `${location.origin}/callback`;
+  // A server render builds the session too, where there is no `location`. Nothing
+  // signs in there, so the address only has to be filled in the browser.
+  const redirect = redirectUri ?? (globalThis.location ? `${location.origin}/callback` : "/callback");
   const client = createAuthClient({
     ...options,
     redirectUri: redirect,
