@@ -3,6 +3,7 @@ export { errorBody, type ErrorBody } from "./errors.js";
 export { decoder, encoder, fromBase64Url, randomString, sha256, toBase64Url } from "./encoding.js";
 export { createIssuer, TokenError, type Issuer, type IssuerMetadata } from "./issuer.js";
 export { safeReturnTo } from "./paths.js";
+export { principalOf, type Principal, type PrincipalSource } from "./principal.js";
 export {
   createVerifier,
   has,

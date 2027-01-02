@@ -21,6 +21,8 @@ export interface VerifiedToken {
   orgId?: string;
   orgRole?: string;
   orgPermissions?: string[];
+  /** Ids of the teams they are in there. */
+  orgGroups?: string[];
   /** What the person subscribes to, in projects with plans. */
   billing?: Entitlement;
   /** The same for the organization signed in to. */
@@ -166,7 +168,12 @@ export function createVerifier({ issuer, audience, fetch, algorithms }: Verifier
       ...(claims.email ? { email: claims.email } : {}),
       ...(claims.public_metadata ? { publicMetadata: claims.public_metadata } : {}),
       ...(claims.org_id
-        ? { orgId: claims.org_id, orgRole: claims.org_role, orgPermissions: claims.org_permissions ?? [] }
+        ? {
+            orgId: claims.org_id,
+            orgRole: claims.org_role,
+            orgPermissions: claims.org_permissions ?? [],
+            orgGroups: claims.org_groups ?? [],
+          }
         : {}),
       // What the person, and the organization signed in to, subscribe to.
       ...(claims.billing ? { billing: claims.billing } : {}),

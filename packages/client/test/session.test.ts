@@ -12,7 +12,7 @@ test("a device session reads the organization from the token and lists the other
     {
       issuer: "https://id.example.test/p/demo",
       getUser: async () => ({ id: "u1", emailVerified: true, organizationId: "o1", organizationRole: "admin" }),
-      getAccessToken: async () => token({ org_permissions: ["docs.read"] }),
+      getAccessToken: async () => token({ org_permissions: ["docs.read"], org_groups: ["g1"] }),
       subscribe: (f) => ((listener = f), () => {}),
       signIn: async () => {},
       signOut: async () => {},
@@ -26,7 +26,7 @@ test("a device session reads the organization from the token and lists the other
   );
   assert.equal(session.getState().loading, true);
   await session.start();
-  assert.deepEqual(session.getState().organization, { id: "o1", role: "admin", permissions: ["docs.read"] });
+  assert.deepEqual(session.getState().organization, { id: "o1", role: "admin", permissions: ["docs.read"], groups: ["g1"] });
   assert.deepEqual(await session.organizations(), [{ id: "o1", name: "Acme", role: "admin" }]);
   assert.deepEqual(asked, ["https://id.example.test/p/demo/userinfo"]);
   assert.equal(session.signInHref(), null);

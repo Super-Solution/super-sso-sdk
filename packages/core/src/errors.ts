@@ -21,6 +21,8 @@ const ERRORS: Record<string, [message: string, hint: string]> = {
   not_an_access_token: ["This is not an access token for a person.", "Send the access token, not the id token. For a machine token use `verifyMachine`."],
   not_a_machine_token: ["This is not a machine token.", "Get one with client credentials, or use `verify` for a person's token."],
   proof_of_possession_required: ["The token is bound to a key, so it cannot be used as a bearer token.", "Use an unbound access token, or verify the proof with the Go verifier."],
+  no_subject: ["The token names nobody.", "Use an access token of a signed-in person; check machine tokens with `verifyMachine`."],
+  delegated_token: ["A delegated token is not the person's own sign-in.", "Check its scopes and `resourceIds`, and decide what it may do here."],
   insufficient_scope: ["The token lacks a scope this route needs.", "Ask for the scope at sign-in, and check the app is allowed to have it."],
   invalid_token: ["The token was refused.", "Get a new token from the issuer."],
   unauthorized: ["This route needs a valid token.", "Send `Authorization: Bearer <access token>`."],
